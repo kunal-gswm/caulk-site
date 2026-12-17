@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0d0f12"/>
+  <g opacity="0.16" stroke="#303642" stroke-width="1">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M150 0V630M300 0V630M450 0V630M600 0V630M750 0V630M900 0V630M1050 0V630"/>
+  </g>
+  <rect x="72" y="72" width="1056" height="486" rx="10" fill="#14171c" stroke="#262b34" stroke-width="2"/>
+  <rect x="120" y="132" width="56" height="56" rx="8" fill="#1b2028" stroke="#2d3440"/>
+  <path d="M136 151L146 160L136 169" stroke="#a3e635" stroke-width="3.5" stroke-linecap="square"/>
+  <path d="M151 169H163" stroke="#f3f4f6" stroke-width="3.5" stroke-linecap="square"/>
+  <rect x="157" y="148" width="6" height="6" fill="#a3e635"/>
+  <text x="196" y="170" fill="#f3f4f6" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="700">Caulk</text>
+  <rect x="315" y="143" width="84" height="30" rx="4" fill="#1c2617" stroke="#365314"/>
+  <text x="331" y="163" fill="#a3e635" font-family="monospace" font-size="16" font-weight="600">v0.5.0</text>
+  <text x="120" y="276" fill="#f3f4f6" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700">Security checks.</text>
+  <text x="120" y="346" fill="#a3e635" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700">Without the security circus.</text>
+  <text x="120" y="414" fill="#9ca3af" font-family="system-ui, -apple-system, sans-serif" font-size="25">Deterministic local-first security scanner for Python code, secrets, Git history, web endpoints &amp; logs.</text>
+  <rect x="120" y="466" width="380" height="48" rx="6" fill="#0d0f12" stroke="#2d3440"/>
+  <text x="144" y="497" fill="#a3e635" font-family="monospace" font-size="20">$ pip install caulk-security</text>
+</svg>
