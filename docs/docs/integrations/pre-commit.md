@@ -5,7 +5,7 @@ Caulk includes `.pre-commit-hooks.yaml` defining the `caulk-scan` hook:
 ```yaml
 repos:
   - repo: https://github.com/kunal-gswm/caulk
-    rev: v0.8.0
+    rev: v0.8.1
     hooks:
       - id: caulk-scan
 ```

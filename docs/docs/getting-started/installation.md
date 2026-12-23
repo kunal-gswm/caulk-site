@@ -23,7 +23,7 @@ caulk-security --version
 Expected output:
 
 ```text
-caulk-security v0.8.0
+caulk-security v0.8.1
 ```
 
 > **Package vs. Import Name:** The PyPI package and CLI command are named `caulk-security` (to avoid collision with an unrelated `caulk` package). The Python import package remains `caulk`.

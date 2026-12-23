@@ -1,8 +1,8 @@
 # GitHub Actions
 
-Use Caulk's composite GitHub Action (`v0.8.0` or later) with minimal `contents: read` permissions.
+Use Caulk's composite GitHub Action (`v0.8.1` or later) with minimal `contents: read` permissions.
 
-> **Version Notice:** Use `v0.8.0` or later. Earlier releases (`v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`) lack the PR trust-model fixes (PR-head `.caulk.toml` bypass prevention, base-branch config handling, and `--no-ext-diff` PR-suppression checks landed in `v0.6.0`; base-branch `.caulk-baseline.json` handling landed in `v0.7.0` — see `CHANGELOG.md`).
+> **Version Notice:** Use `v0.8.1` or later. Earlier releases (`v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`) lack the PR trust-model fixes (PR-head `.caulk.toml` bypass prevention, base-branch config handling, and `--no-ext-diff` PR-suppression checks landed in `v0.6.0`; base-branch `.caulk-baseline.json` handling landed in `v0.7.0` — see `CHANGELOG.md`).
 
 ## Recommended Adoption Workflow
 
@@ -31,8 +31,8 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      - name: Run Caulk (recommended: pin to commit SHA for security-sensitive repos; alternative: kunal-gswm/caulk@v0.8.0)
-        uses: kunal-gswm/caulk@8a55d9e21e2dbf6229d86a8ec381a98c9e27d9e6 # v0.8.0
+      - name: Run Caulk (recommended: pin to release commit SHA for security-sensitive repos; alternative: kunal-gswm/caulk@v0.8.1)
+        uses: kunal-gswm/caulk@v0.8.1
         with:
           path: .
           severity-threshold: HIGH
