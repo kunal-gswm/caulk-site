@@ -4,15 +4,15 @@
 
 Caulk is evaluated on pinned public Flask, FastAPI, and Django application repositories (`ubuntu-latest`, `--no-config`) without per-repo exclusions. Without baselining or repo-specific exclusions, the first run on an existing repository will probably be red:
 
-| Evaluation Round | Scope | `HIGH+CRITICAL` False-Alarm Rate | Notes |
-| :--- | :--- | :---: | :--- |
-| **Round 3 (`v0.6.1`)** | 10 Python web apps | **95.3%** | `8/10` complete; `43` H+C checked (`0` TP, `41` FA, `2` unsure) |
-| **Round 4 (`fix/severity-tiers`)** | 10 Python web apps | **60.0%** | `9/10` complete; `15` H+C checked (`6` TP, `9` FA) |
-| **Round 5 (`v0.6.2` candidate)** | 10 Python web apps | **85.7%** | `9/10` complete; `7` H+C checked (`1` TP, `6` FA) |
-| **Round 6 (`v0.7.0`)** | 10 Python web apps | **73.7%** | `6/10` complete; `19` H+C checked (`5` TP, `14` FA, `0` unsure) |
-| **Round 7 (`fix/round6-noise`)** | 10 Python web apps | **83.3%** | `5/10` complete (`9/10` after data/Jinja notice updates); `12` H+C checked (`2` TP, `10` FA) |
+| Evaluation Round | Build / Commit Scanned | Scope | `HIGH+CRITICAL` False-Alarm Rate | Notes |
+| :--- | :--- | :--- | :---: | :--- |
+| **Round 3** | Released `v0.6.1` (`d2836791`) | 10 Python web apps | **95.3%** | `8/10` complete; `43` H+C checked (`0` TP, `41` FA, `2` unsure) |
+| **Round 4** | `fix/severity-tiers` (`d8cc9cc`) | 10 Python web apps | **60.0%** | `9/10` complete; `15` H+C checked (`6` TP, `9` FA) |
+| **Round 5** | `fix/path-noise-and-bom` (`d1dbeba`) | 10 Python web apps | **85.7%** | `9/10` complete; `7` H+C checked (`1` TP, `6` FA) |
+| **Round 6** | `chore/pre-0.8-quality` (`9afef7f`) | 10 Python web apps | **73.7%** | `6/10` complete; `19` H+C checked (`5` TP, `14` FA, `0` unsure) |
+| **Round 7** | `fix/round6-noise` (`da08bff`) | 10 Python web apps | **83.3%** | `5/10` complete (`9/10` on `9ad7a16` rerun); `12` H+C checked (`2` TP, `10` FA) |
 
-Combining **Rounds 6 & 7 (20 repositories, `HIGH` threshold)**: **`4 of 20`** failed with at least one true finding, **`9 of 20`** failed for false alarms only, and **`7 of 20`** had no `HIGH`/`CRITICAL` findings.
+Only Round 1 baseline (`v0.6.0` [`6a3d513e`]) and Round 3 (`v0.6.1` [`d2836791`]) were measured on released tags; Rounds 4, 5, 6, and 7 (as well as Round 1 post-tuning and Round 2) were measured on development branch builds. Combining **Rounds 6 & 7 (20 repositories, `HIGH` threshold)**: **`4 of 20`** failed with at least one true finding, **`9 of 20`** failed for false alarms only, and **`7 of 20`** had no `HIGH`/`CRITICAL` findings.
 
 ## Recommended Adoption Workflow
 
