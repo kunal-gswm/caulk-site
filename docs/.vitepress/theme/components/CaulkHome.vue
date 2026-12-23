@@ -49,12 +49,12 @@ const terminalTabs: Record<
     note: 'Actual output from examples/demo/vulnerable',
     lines: [
       { text: '$ caulk-security scan examples/demo/vulnerable', tone: 'cmd' },
-      { text: 'CAULK v0.5.0 — Deterministic Security Scanner', tone: 'accent' },
-      { text: 'Files inspected: 1  Files skipped: 0  Ecosystems: generic  Duration: 0.005s', tone: 'muted' },
+      { text: 'CAULK v0.8.0 — Deterministic Security Scanner', tone: 'accent' },
+      { text: 'Files inspected: 1  Files skipped: 0  Ecosystems: generic  Duration: 0.019s', tone: 'muted' },
       { text: '' },
       { text: 'Findings (4):', tone: 'strong' },
       { text: '  CRITICAL  [SECRET]        AWS Access Key ID Detected (SEC002)         app.py:12', tone: 'crit' },
-      { text: '            Evidence: AWS Key detected: AKIA************MPLE', tone: 'muted' },
+      { text: '            Evidence: AWS Key detected: AKIA************4321', tone: 'muted' },
       { text: '  HIGH      [CONFIGURATION] Application Debug Mode Enabled (CFG001)       app.py:15', tone: 'high' },
       { text: "            Evidence: Hardcoded Django debug mode: 'DEBUG = True'", tone: 'muted' },
       { text: '  HIGH      [SAST]          Python SQL Injection (SAST001)                app.py:22', tone: 'high' },
@@ -71,7 +71,7 @@ const terminalTabs: Record<
     note: 'Illustrative passive HTTP/TLS assessment output',
     lines: [
       { text: '$ caulk-security web scan https://example.com --max-pages 10 --max-depth 1', tone: 'cmd' },
-      { text: 'CAULK v0.5.0 — Web Security Inspector (GET/HEAD only, SSRF-protected)', tone: 'accent' },
+      { text: 'CAULK v0.8.0 — Web Security Inspector (GET/HEAD only, SSRF-protected)', tone: 'accent' },
       { text: 'Pages inspected: 3  Requests made: 9  TLS inspected: True  Duration: 0.642s', tone: 'muted' },
       { text: '' },
       { text: 'Findings (3):', tone: 'strong' },
@@ -90,7 +90,7 @@ const terminalTabs: Record<
     note: 'Actual output from examples/logs/nginx-access.log',
     lines: [
       { text: '$ caulk-security logs analyze examples/logs/nginx-access.log', tone: 'cmd' },
-      { text: 'CAULK v0.5.0 — Offline Log Analyzer', tone: 'accent' },
+      { text: 'CAULK v0.8.0 — Offline Log Analyzer', tone: 'accent' },
       { text: 'Log entries parsed: 8  Unparsed lines: 0  Duration: 0.002s', tone: 'muted' },
       { text: '' },
       { text: 'Findings (6):', tone: 'strong' },
@@ -131,20 +131,21 @@ const capabilities = [
     points: [
       'RSA/EC/OpenSSH/PGP private keys, AWS keys, GitHub PATs, Google API keys, Slack webhooks',
       'Stripe live keys, Slack xox* tokens, PyPI/npm tokens, and prefixed credential assignments',
-      'Masks raw secrets (AKIA************MPLE) across terminal, JSON, SARIF, and CI summaries',
+      'Masks raw secrets (AKIA************4321) across terminal, JSON, SARIF, and CI summaries',
+      'Supports baseline files (.caulk-baseline.json) to adopt Caulk without failing on old findings',
     ],
     cmd: 'caulk-security scan . --category SECRET',
     icon: KeyRound,
   },
   {
     id: 'dependency-analysis',
-    title: 'Dependency Analysis',
-    badge: 'DEP001–DEP003',
+    title: 'Dependency & npm Hygiene',
+    badge: 'DEP001–DEP003 · NPM001–NPM003',
     summary:
-      'Offline manifest and lockfile inventory across Python and JavaScript ecosystems, with strictly opt-in OSV.dev CVE lookups.',
+      'Offline Python/npm manifest and lockfile hygiene checks, with strictly opt-in OSV.dev CVE lookups.',
     points: [
-      'Inventories package.json, package-lock.json, requirements.txt, pyproject.toml, uv.lock, poetry.lock',
-      'Flags wildcard/unpinned specs (DEP001) and missing lockfiles per package directory (DEP002)',
+      'Inventories package.json, package-lock.json, yarn.lock, pnpm-lock.yaml, requirements.txt, pyproject.toml, uv.lock, poetry.lock',
+      'Flags unpinned specs (DEP001), missing lockfiles (DEP002), suspicious lifecycle scripts (NPM001), non-registry deps (NPM002), and http:// or missing-integrity lockfile entries (NPM003)',
       'Optional --check-vulns queries api.osv.dev batch + hydration APIs without transmitting source code',
     ],
     cmd: 'caulk-security scan . --check-vulns',
@@ -153,9 +154,9 @@ const capabilities = [
   {
     id: 'git-history',
     title: 'Git History Scanning',
-    badge: 'SEC001–SEC008 · Fail-Closed',
+    badge: 'SEC001–SEC009 · Reused',
     summary:
-      'Walks reachable local commits to recover deleted or replaced secrets while attributing exact commit SHAs, authors, and timestamps.',
+      'Walks reachable local commits using the SEC001–SEC009 secret rules to recover deleted or replaced secrets with commit SHAs, authors, and timestamps.',
     points: [
       'Parent-blob diffing attributes secrets to the exact introducing commit',
       'Content-SHA caching isolated from path-dependent .env rules',
@@ -228,7 +229,7 @@ const reportSnippets: Record<ReportTabKey, { label: string; lang: string; code: 
     code: `┌─ CRITICAL [SECRET] AWS Access Key ID Detected (SEC002) ─────┐
 │ Where: app.py:12                                            │
 │ Confidence: HIGH                                            │
-│ Evidence: AWS Key detected: AKIA************MPLE            │
+│ Evidence: AWS Key detected: AKIA************4321            │
 │ What to do:                                                 │
 │ 1. Deactivate and delete this access key in AWS IAM.        │
 └─────────────────────────────────────────────────────────────┘`,
@@ -237,9 +238,10 @@ const reportSnippets: Record<ReportTabKey, { label: string; lang: string; code: 
     label: 'JSON',
     lang: 'json',
     code: `{
-  "caulk_version": "0.5.0",
+  "caulk_version": "0.8.0",
   "summary": {
     "is_complete": true,
+    "allow_incomplete": false,
     "scan_mode": "working_tree",
     "total_findings": 4,
     "severity_counts": { "CRITICAL": 1, "HIGH": 3, "MEDIUM": 0, "LOW": 0, "INFO": 0 }
@@ -250,7 +252,7 @@ const reportSnippets: Record<ReportTabKey, { label: string; lang: string; code: 
       "severity": "CRITICAL",
       "file_path": "app.py",
       "line_number": 12,
-      "evidence": "AWS Key detected: AKIA************MPLE"
+      "evidence": "AWS Key detected: AKIA************4321"
     }
   ]
 }`,
@@ -262,7 +264,7 @@ const reportSnippets: Record<ReportTabKey, { label: string; lang: string; code: 
   "version": "2.1.0",
   "runs": [
     {
-      "tool": { "driver": { "name": "Caulk", "semanticVersion": "0.5.0" } },
+      "tool": { "driver": { "name": "Caulk", "semanticVersion": "0.8.0" } },
       "invocations": [{ "executionSuccessful": true }],
       "results": [
         {
@@ -284,10 +286,10 @@ const reportSnippets: Record<ReportTabKey, { label: string; lang: string; code: 
     <section class="hero caulk-grid-bg">
       <div class="container">
         <div class="hero-meta">
-          <span class="pill pill-accent caulk-mono">v0.5.0</span>
-          <span class="pill caulk-mono">Python 3.11+</span>
+          <span class="pill pill-accent caulk-mono">v0.8.0</span>
+          <span class="pill caulk-mono">Python 3.11–3.14</span>
           <span class="pill caulk-mono">MIT Open Source</span>
-          <span class="pill caulk-mono">Zero Telemetry</span>
+          <span class="pill caulk-mono">Offline by Default</span>
         </div>
 
         <h1 class="hero-title">
@@ -483,9 +485,9 @@ const reportSnippets: Record<ReportTabKey, { label: string; lang: string; code: 
       <div class="container split-grid">
         <div>
           <span class="eyebrow caulk-mono">GITHUB ACTIONS</span>
-          <h2>Drop-in CI gate with <code>@v0.5.0</code>.</h2>
+          <h2>Drop-in CI gate with <code>@v0.8.0</code>.</h2>
           <p class="split-copy">
-            Runs with minimal <code>contents: read</code> permissions, generates step summaries without leaking raw secrets, and fails closed on shallow history clones.
+            Runs with minimal <code>contents: read</code> permissions, reads <code>.caulk.toml</code> and <code>.caulk-baseline.json</code> from the base branch on PRs, and fails closed on shallow history clones.
           </p>
           <pre class="code-card caulk-mono"><code>name: Security Scan
 
@@ -501,8 +503,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Run Caulk
-        uses: kunal-gswm/caulk@v0.5.0
+        uses: kunal-gswm/caulk@v0.8.0
         with:
           severity-threshold: HIGH</code></pre>
           <a :href="withBase('/docs/integrations/github-actions')" class="inline-link">
