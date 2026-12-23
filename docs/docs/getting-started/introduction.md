@@ -1,6 +1,6 @@
 # Introduction
 
-**Caulk** (`caulk-security`, current release `v0.8.0`, [PyPI](https://pypi.org/project/caulk-security/)) is a deterministic, local-first security checker for modern application repositories, web endpoints, and server logs.
+**Caulk** (`caulk-security`, current release `v0.8.1`, [PyPI](https://pypi.org/project/caulk-security/)) is a deterministic, local-first security checker for modern application repositories, web endpoints, and server logs.
 
 ## Design Principles
 

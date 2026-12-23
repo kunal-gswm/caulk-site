@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.8.1] - 2026-12-23
+
+Recall-gap fixes for Slack tokens (`SEC005`), `SAST002` parameter taint + `shlex.quote`, `SAST004` `pickle`/`marshal` `MEDIUM` advisories, and narrower `SEC007` locale skipping.
+
+- **`SEC005` Slack API/App Tokens:** Added detection for structured `xoxb-`, `xoxp-`, `xoxa-`, `xoxr-` (with numeric workspace/user ID segments) and `xapp-` Slack token formats (`HIGH` in production paths, `MEDIUM` in test/doc paths) with placeholder filtering and redacted evidence. *(Not independently evaluated.)*
+- **`SAST002` Parameter Taint & `shlex.quote` Handling:** Function parameters passed to `os.system()`, `os.popen()`, or `subprocess` calls with `shell=True` are flagged at `MEDIUM` (`HIGH` when traced from untrusted input), with `shlex.quote()` recognized as a sanitizer. *(Not independently evaluated.)*
+- **`SAST004` `pickle` / `marshal` Coverage:** Non-constant arguments passed to `pickle.load(s)`, `cPickle`, and `marshal.load(s)` are flagged at `MEDIUM` as dangerous-pattern advisories, not confirmed vulnerabilities (`HIGH` when tainted by untrusted web input; constant/literal bytes ignored). *(Not independently evaluated.)*
+- **`SEC007` Narrower Locale Skip:** Restricted locale/translation skipping to translation file types (`.po`, `.pot`, `.xlf`, `.xliff`, `.json` under locale directories by design, and `.yaml`/`.yml` UI phrase values under locale directories); code and config files under `i18n/`, `locales/`, `translations/`, and `lang/` are scanned normally (`998/1,000` multi-seed Round 2 recall).
+
 ## [0.8.0] - 2026-12-21
 
 npm manifest and lockfile hygiene checks (`NPM001`–`NPM003`), baseline adoption workflow, fewer false incomplete scans, Python 3.14.

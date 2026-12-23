@@ -1,10 +1,10 @@
 # JSON Schema
 
-`--format json` emits a deterministic `ScanResult` object (actual `v0.8.0` output from `examples/demo/vulnerable`):
+`--format json` emits a deterministic `ScanResult` object (`v0.8.1` schema, example from `examples/demo/vulnerable`):
 
 ```json
 {
-  "caulk_version": "0.8.0",
+  "caulk_version": "0.8.1",
   "errors": [],
   "findings": [
     {

@@ -11,7 +11,7 @@
   <rect x="157" y="148" width="6" height="6" fill="#a3e635"/>
   <text x="196" y="170" fill="#f3f4f6" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="700">Caulk</text>
   <rect x="315" y="143" width="84" height="30" rx="4" fill="#1c2617" stroke="#365314"/>
-  <text x="331" y="163" fill="#a3e635" font-family="monospace" font-size="16" font-weight="600">v0.8.0</text>
+  <text x="331" y="163" fill="#a3e635" font-family="monospace" font-size="16" font-weight="600">v0.8.1</text>
   <text x="120" y="276" fill="#f3f4f6" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700">Security checks.</text>
   <text x="120" y="346" fill="#a3e635" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700">Without the security circus.</text>
   <text x="120" y="414" fill="#9ca3af" font-family="system-ui, -apple-system, sans-serif" font-size="25">Deterministic local-first security scanner for Python code, secrets, Git history, web endpoints &amp; logs.</text>

@@ -18,7 +18,7 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/caulk-site/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#0d0f12' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Caulk — Deterministic Security Scanner (v0.8.0)' }],
+    ['meta', { property: 'og:title', content: 'Caulk — Deterministic Security Scanner (v0.8.1)' }],
     [
       'meta',
       {
@@ -131,7 +131,7 @@ export default defineConfig({
     footer: {
       message:
         'Released under the MIT License. Local-first & deterministic — offline by default; network calls are strictly opt-in (--check-vulns, web scan).',
-      copyright: 'Caulk Contributors · v0.8.0',
+      copyright: 'Caulk Contributors · v0.8.1',
     },
   },
 })
