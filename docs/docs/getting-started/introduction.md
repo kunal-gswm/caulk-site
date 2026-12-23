@@ -1,13 +1,13 @@
 # Introduction
 
-**Caulk** (`caulk-security`, current release `v0.5.0`) is a deterministic, local-first security checker for modern application repositories, web endpoints, and server logs.
+**Caulk** (`caulk-security`, current release `v0.8.0`, [PyPI](https://pypi.org/project/caulk-security/)) is a deterministic, local-first security checker for modern application repositories, web endpoints, and server logs.
 
 ## Design Principles
 
 - **Deterministic:** Every finding originates from explicit rules, cryptographic headers, syntax trees, verified OSV advisory data, or structured log/HTTP observations — never LLMs or probabilistic guessing.
 - **Local-First & Offline by Default:** Working-tree scanning, Git history scanning, and log analysis run locally without sending source code or secrets to external services.
 - **Safe by Design:** Caulk never executes scanned repository scripts, `npm install`, or `setup.py`. Web inspection uses read-only `GET`/`HEAD` requests with SSRF and DNS-rebinding protections.
-- **Zero Telemetry:** No accounts, no tracking, no background uploads.
+- **Opt-In Network Calls Only:** Offline by default; outbound network requests happen only when you explicitly pass `--check-vulns` (OSV.dev package queries) or run `caulk-security web scan <URL>`.
 
 ## What Caulk Is Not
 

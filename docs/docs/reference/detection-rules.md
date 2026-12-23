@@ -1,11 +1,17 @@
 # Detection Rules
 
-## Working-Tree Rules (19 Built-In + Optional `DEP003`)
+Caulk implements **52 distinct rule IDs** across its engines: **22** built-in offline working-tree rules + **1** opt-in OSV advisory rule (`DEP003`) = **23** working-tree rules, **22** Web Security Inspector rules (`WEB001`–`WEB022`), and **7** Offline Log Analyzer rules (`LOG001`–`LOG007`).
 
-- **Secrets (`SEC001`–`SEC009`):** Private keys, AWS keys, GitHub PATs, Google API keys, Slack webhooks, DB connection URIs, hardcoded credential variables, committed `.env` files, provider tokens (Stripe/Slack/PyPI/npm).
-- **Configuration (`CFG001`–`CFG004`):** `DEBUG = True`, wildcard CORS with credentials, root Dockerfiles, sensitive files copied in Dockerfiles.
-- **Dependencies (`DEP001`–`DEP002`, opt-in `DEP003`):** Unpinned dependencies, missing lockfiles, OSV.dev CVE advisories (`--check-vulns`).
-- **Python SAST (`SAST001`–`SAST004`):** SQL injection, shell command injection, `eval`/`exec` code injection, unsafe `pickle`/`marshal`/`yaml.load` deserialization.
+## Working-Tree Rules (22 Built-In Offline + Optional `DEP003`)
+
+- **Secrets (`SEC001`–`SEC009`):** Private keys (`SEC001`), AWS keys (`SEC002`), GitHub PATs (`SEC003`), Google API keys (`SEC004`), Slack webhooks (`SEC005`), DB connection URIs (`SEC006`), hardcoded credential variables (`SEC007`), committed `.env` files (`SEC008`), provider tokens (`SEC009`). Note: `SEC004`, `SEC006`, `SEC007`, and `SEC008` are capped at `MEDIUM` severity.
+- **Configuration (`CFG001`–`CFG004`):** `DEBUG = True` (`CFG001`), wildcard CORS with credentials (`CFG002`), root Dockerfiles (`CFG003`), sensitive files copied in Dockerfiles (`CFG004`).
+- **Dependencies & npm Hygiene (`DEP001`–`DEP002`, `NPM001`–`NPM003`, opt-in `DEP003`):** Unpinned dependencies (`DEP001`), missing lockfiles (`DEP002`), suspicious npm lifecycle scripts (`NPM001`), non-registry npm dependency specs (`NPM002`), cleartext `http://` tarball URLs or missing `integrity` in npm lockfiles including `yarn.lock`/`pnpm-lock.yaml` `http://` checks (`NPM003`), and opt-in OSV.dev CVE advisories (`DEP003` via `--check-vulns`).
+- **Python SAST (`SAST001`–`SAST004`):** SQL injection (`SAST001`), shell command injection (`SAST002`), `eval`/`exec` code injection (`SAST003`), unsafe `pickle`/`marshal`/`yaml.load` deserialization (`SAST004`).
+
+## Git History Scanner (`SEC001`–`SEC009` Reused)
+
+The Git history engine (`caulk-security history scan`) does not define separate rule IDs; it reuses the **`SEC001`–`SEC009`** secret rules directly against historical Git blobs (with `SEC008` checking committed `.env` blobs for plausible credentials).
 
 ## Web Security Inspector (`WEB001`–`WEB022`)
 

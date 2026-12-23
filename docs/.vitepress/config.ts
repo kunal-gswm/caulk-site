@@ -18,7 +18,7 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/caulk-site/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#0d0f12' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Caulk — Deterministic Security Scanner (v0.5.0)' }],
+    ['meta', { property: 'og:title', content: 'Caulk — Deterministic Security Scanner (v0.8.0)' }],
     [
       'meta',
       {
@@ -49,6 +49,7 @@ export default defineConfig({
       { text: 'Features', link: '/#how-it-works' },
       { text: 'Documentation', link: '/docs/getting-started/introduction' },
       { text: 'Changelog', link: '/docs/reference/changelog' },
+      { text: 'PyPI', link: 'https://pypi.org/project/caulk-security/' },
       { text: 'GitHub', link: 'https://github.com/kunal-gswm/caulk' },
     ],
 
@@ -109,7 +110,7 @@ export default defineConfig({
             { text: 'Threat Model', link: '/docs/security/threat-model' },
             { text: 'SSRF Protection', link: '/docs/security/ssrf-protection' },
             { text: 'Web Scanning Safety', link: '/docs/security/web-scanning-safety' },
-            { text: 'Limitations', link: '/docs/security/limitations' },
+            { text: 'Evaluation & Limitations', link: '/docs/security/limitations' },
             { text: 'Vulnerability Reporting', link: '/docs/security/vulnerability-reporting' },
           ],
         },
@@ -128,8 +129,9 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'Released under the MIT License. Local-first & deterministic — zero telemetry.',
-      copyright: 'Caulk Contributors · v0.5.0',
+      message:
+        'Released under the MIT License. Local-first & deterministic — offline by default; network calls are strictly opt-in (--check-vulns, web scan).',
+      copyright: 'Caulk Contributors · v0.8.0',
     },
   },
 })
